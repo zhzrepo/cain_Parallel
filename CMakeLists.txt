@@ -15,10 +15,10 @@ set(CMAKE_CXX_STANDARD_REQUIRED True)
 include_directories(${MPI_INCLUDE_PATH})
 
 # Add the executable
-add_executable(cain_Parallel cain_Parallel.cc)  # Change 'cain_Parallel.cc' to your actual source file name
+add_executable(InputProgramName cain_Parallel.cc)  # Change 'cain_Parallel.cc' to your actual source file name
 
 # Link the MPI libraries
-target_link_libraries(cain_Parallel ${MPI_CXX_LIBRARIES})
+target_link_libraries(InputProgramName ${MPI_CXX_LIBRARIES})
 
 # Scripts or external files to be copied to the build directory
 set(cain_Parallel_SCRIPTS
