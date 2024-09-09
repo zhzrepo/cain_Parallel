@@ -50,8 +50,15 @@ int main(int argc, char *argv[]) {
     int num_samples = std::atoi(argv[1]);
     int M = std::atoi(argv[2]);
 
+    // Ensure M > num_samples
+    if (M <= num_samples) {
+        std::cerr << "Error: M must be greater than num_samples." << std::endl;
+        MPI_Finalize();
+        return 1;
+    }
+
     // Calculate n
-    int n = static_cast<double>(M) / num_samples;
+    int n = M / num_samples;
 
     // Parameters for Gaussian distribution
     double mean = 800.0;  // Mean (800 nm)
@@ -68,7 +75,7 @@ int main(int argc, char *argv[]) {
     }
 
     // 1/10 of num_samples for progress tracking
-    int progress_interval = num_samples / 10;
+    int progress_interval = (num_samples < 10) ? 1 : num_samples / 10;
 
     for (int i = 0; i < num_samples; ++i) {
         double laserwl = gaussian_wavelengths[i];
