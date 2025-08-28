@@ -1,0 +1,4 @@
+/Build/*
+/include/*.swp
+/src/*.swp
+*.swp
